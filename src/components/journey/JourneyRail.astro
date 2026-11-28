@@ -1,0 +1,51 @@
+---
+import { ESCENAS } from '../../data/landing';
+import { CAPITULOS } from '../../data/journey';
+
+// Riel fijo de toda la home: las 7 escenas del recorrido + los capítulos que siguen.
+const items = [
+  ...ESCENAS.map((e) => ({ id: e.id, label: e.lugar, group: 'film' })),
+  ...CAPITULOS.map((c) => ({ id: c.id, label: c.label, group: 'chapter' })),
+];
+---
+<nav aria-label="Recorrido de la página" class="jrail" data-jrail>
+  <ol class="jrail-list">
+    <span aria-hidden="true" class="jrail-track"><span data-jrail-fill class="jrail-fill"></span></span>
+    {items.map((it, i) => (
+      <li class:list={['jrail-item', it.group === 'chapter' && i === ESCENAS.length && 'jrail-item--first-chapter']}>
+        <a href={`#${it.id}`} data-jrail-link data-target={it.id} aria-current={i === 0 ? 'true' : 'false'} class="jrail-link">
+          <span class="jrail-label">{it.label}</span>
+          <span class:list={['jrail-dot', it.group === 'chapter' && 'jrail-dot--chapter']}></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .jrail { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 40; display: none; }
+  @media (min-width: 1024px) { .jrail { display: block; } }
+  @media (min-width: 1280px) { .jrail { right: 2.25rem; } }
+  .jrail { --rail-ink: hsl(var(--foreground)); --rail-paper: hsl(var(--background)); }
+  .jrail.on-paper { --rail-ink: #231f20; --rail-paper: #f9f1dc; }
+
+  .jrail-list { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+  .jrail-track { position: absolute; top: 0.6rem; bottom: 0.6rem; right: 0.3rem; width: 2px; transform: translateX(50%); background: color-mix(in srgb, var(--rail-ink) 18%, transparent); }
+  .jrail-fill { position: absolute; inset: 0; background: var(--rail-ink); transform-origin: top; transform: scaleY(0); }
+  .jrail-item--first-chapter { margin-top: 0.7rem; }
+  .jrail-link { display: flex; align-items: center; gap: 0.75rem; height: 1.15rem; }
+  .jrail-label {
+    border-radius: 9999px; padding: 0.15rem 0.7rem; font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+    background: var(--rail-paper); color: var(--rail-ink); border: 1.5px solid var(--rail-ink);
+    opacity: 0; transform: translateX(0.5rem); pointer-events: none;
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jrail-dot { width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--rail-paper); border: 2px solid var(--rail-ink); transition: transform 400ms ease, background-color 400ms ease; }
+  .jrail-dot--chapter { border-radius: 0.15rem; }
+  .jrail-link:hover .jrail-label, .jrail-link:focus-visible .jrail-label, .jrail-link[aria-current='true'] .jrail-label { opacity: 1; transform: none; }
+  .jrail-link[aria-current='true'] .jrail-dot { background: #fcba28; transform: scale(1.35); }
+  /* Los capítulos le dejan lugar al riel en escritorio. */
+  @media (min-width: 1024px) {
+    :global([data-chapter] .container) { padding-right: 6rem; }
+  }
+</style>

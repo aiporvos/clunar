@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ChapterLabel from '../journey/ChapterLabel.astro';
 import { TOTAL_TEMAS } from '../../data/guia-consultoria';
 
 // Segundo carril de la home: lo que comparto, como libros en un estante.
@@ -28,12 +29,9 @@ const libros = [
 ];
 ---
 
-<section id="biblioteca" class="py-20 sm:py-28 lg:py-36" style="background:hsl(var(--secondary)/0.35)">
+<section id="biblioteca" data-chapter data-biblio class="py-20 sm:py-28 lg:py-36" style="background:hsl(var(--secondary)/0.35)">
   <div class="container mx-auto px-6">
-    <div class="flex items-center gap-4 mb-8 reveal">
-      <span class="w-12 h-px" style="background:hsl(var(--foreground))"></span>
-      <span class="text-sm uppercase tracking-widest font-medium">Biblioteca</span>
-    </div>
+    <ChapterLabel n={6} label="Biblioteca" class="mb-8" />
 
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
       <div class="max-w-2xl reveal">
@@ -48,10 +46,10 @@ const libros = [
       </a>
     </div>
 
-    <div class="shelf reveal">
+    <div class="shelf">
       <ul class="books">
         {libros.map((l) => (
-          <li class:list={['book-wrap', l.destacado && 'book-wrap--featured']}>
+          <li data-book class:list={['book-wrap', l.destacado && 'book-wrap--featured']}>
             <a href={l.href} class="book" style={`--tapa:${l.color};--tinta:${l.tinta}`}>
               <span class="book-spine" aria-hidden="true"></span>
               <span class="book-type">{l.tipo}</span>

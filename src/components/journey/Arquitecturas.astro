@@ -1,0 +1,143 @@
+---
+import ChapterLabel from './ChapterLabel.astro';
+
+// Capítulo 05. Las tres arquitecturas de referencia como tarjetas apiladas: en escritorio la sección
+// se fija y cada tarjeta entra sobre la anterior; el flujo de datos se dibuja con el scroll sobre la
+// maqueta del recorrido. En mobile y con movimiento reducido son tarjetas normales con el flujo completo.
+const cases = [
+  {
+    client: 'ATENCIÓN & VENTAS',
+    sector: 'Arquitectura de referencia · Comercio',
+    tags: ['WhatsApp · API oficial (Meta)', 'n8n como orquestador', 'Agente + memoria', 'CRM · stock · facturación'],
+    result: 'WhatsApp → orquestador → agente con memoria → tus sistemas. Cada conversación clasificada, respondida o derivada a un humano, y siempre registrada.',
+    poster: 'scene4',
+    pos: '50% 55%',
+  },
+  {
+    client: 'RAG DE CONOCIMIENTO',
+    sector: 'Arquitectura de referencia · Legal / Salud / Técnico',
+    tags: ['Ingesta de documentos', 'Vector DB · Qdrant / Supabase', 'Respuestas con citas', 'Servidor propio'],
+    result: 'Tus documentos → pipeline de ingesta → base vectorial → agente que responde con citas verificables. Nada sale de tu infraestructura.',
+    poster: 'scene3',
+    pos: '50% 35%',
+  },
+  {
+    client: 'BACK-OFFICE DOCUMENTAL',
+    sector: 'Arquitectura de referencia · Administración',
+    tags: ['Email / PDF de entrada', 'Extracción y validación', 'ERP · facturación', 'Reportes y alertas'],
+    result: 'Correos y PDFs → extracción de datos → validación con reglas → carga en ERP/facturación. Lo que era copy-paste humano, ahora es un flujo auditado.',
+    poster: 'scene2',
+    pos: '50% 60%',
+  },
+];
+const total = cases.length;
+// Recorrido en zigzag dentro de una caja 400x500 (las posiciones de los nodos salen de los mismos puntos).
+const pts = [[120, 70], [280, 190], [120, 310], [280, 430]];
+const d = `M120 70 C120 140 280 120 280 190 C280 260 120 240 120 310 C120 380 280 360 280 430`;
+---
+
+<section id="casos" class="arq" data-arq data-chapter style="background:hsl(var(--secondary)/0.3)">
+  <div class="container mx-auto px-6 pt-20 sm:pt-28 lg:pt-36">
+    <ChapterLabel n={5} label="Arquitecturas" class="mb-8" />
+    <div class="max-w-2xl mb-12 lg:mb-6">
+      <h2 class="font-display text-display-md font-bold glow-text mb-6" data-j-reveal>Así se ve por dentro.</h2>
+      <p class="text-lg" style="color:hsl(var(--muted-foreground))" data-j-reveal>Tres arquitecturas de referencia con las que trabajo. Sin promesas de porcentajes: el stack, el flujo de datos y qué problema resuelve cada una.</p>
+    </div>
+  </div>
+
+  <div class="arq-stage" data-arq-stage>
+    <div class="container mx-auto px-6 arq-stack" data-arq-stack>
+      {cases.map((c, i) => (
+        <article class="arq-card" data-arq-card>
+          <div class="arq-copy min-w-0">
+            <div class="arq-top">
+              <span class="arq-count font-display">{String(i + 1).padStart(2, '0')}<span> / {String(total).padStart(2, '0')}</span></span>
+              <span class="arq-label">ARQUITECTURA</span>
+            </div>
+            <h3 class="arq-title font-display">{c.client}</h3>
+            <p class="arq-sector">{c.sector}</p>
+            <ul class="arq-tags">
+              {c.tags.map((t) => <li class="pill-brutal px-3 py-1 text-xs">{t}</li>)}
+            </ul>
+            <div class="arq-result">
+              <span class="arq-result-label">FLUJO DE DATOS</span>
+              <p>{c.result}</p>
+            </div>
+            <a href="#contacto" class="btn-brutal arq-cta" style="background:hsl(var(--primary));color:hsl(var(--primary-foreground))">
+              Aplicarlo a mi empresa →
+            </a>
+          </div>
+
+          <div class="arq-diagram" aria-hidden="true" data-arq-diagram>
+            <img class="arq-poster" src={`/video/landing/${c.poster}-720.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" style={`object-position:${c.pos}`} />
+            <span class="arq-poster-veil"></span>
+            <svg class="arq-svg" viewBox="0 0 400 500" fill="none">
+              <path d={d} class="arq-route" />
+              <path d={d} class="arq-line" data-arq-line pathLength="1" />
+              <circle r="9" class="arq-packet" data-arq-packet cx="120" cy="70" />
+            </svg>
+            {c.tags.map((t, k) => (
+              <span class="arq-node is-on" data-arq-node style={`left:${(pts[k][0] / 400) * 100}%;top:${(pts[k][1] / 500) * 100}%`}>
+                <b>{String(k + 1).padStart(2, '0')}</b>{t}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="h-16 sm:h-24 lg:h-24"></div>
+</section>
+
+<style>
+  .arq-stack { display: grid; gap: 2rem; }
+  .arq-card {
+    display: grid; gap: 1.75rem; padding: 1.25rem; min-width: 0;
+    background: hsl(var(--card)); color: hsl(var(--foreground));
+    border: 2.5px solid hsl(var(--foreground)); border-radius: 1.25rem; box-shadow: 8px 8px 0 hsl(var(--foreground));
+  }
+  @media (min-width: 768px) { .arq-card { padding: 2rem; } }
+  @media (min-width: 1024px) { .arq-card { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; padding: 2.5rem; align-items: center; } }
+
+  .arq-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+  .arq-count { font-size: 1.6rem; }
+  .arq-count span { font-size: 0.95rem; color: hsl(var(--muted-foreground)); }
+  .arq-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; padding: 0.25rem 0.65rem; border: 2px solid hsl(var(--foreground)); border-radius: 9999px; }
+  .arq-title { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.05; }
+  .arq-sector { margin-top: 0.5rem; color: hsl(var(--muted-foreground)); }
+  .arq-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .arq-tags li { background: hsl(var(--background)); }
+  .arq-result { margin-top: 1.5rem; padding: 1rem 1.1rem; border-left: 4px solid #fcba28; background: hsl(var(--secondary) / 0.5); border-radius: 0 0.6rem 0.6rem 0; }
+  .arq-result-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; margin-bottom: 0.4rem; color: hsl(var(--muted-foreground)); }
+  .arq-result p { line-height: 1.55; }
+  .arq-cta { display: inline-flex; margin-top: 1.5rem; padding: 0.8rem 1.4rem; font-size: 0.85rem; }
+
+  .arq-diagram {
+    position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 26rem; justify-self: center; overflow: hidden;
+    background: #f9f1dc; border: 2.5px solid #231f20; border-radius: 1rem; color: #231f20;
+  }
+  .arq-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+  .arq-poster-veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgb(249 241 220 / 0.55), rgb(249 241 220 / 0.85)); }
+  .arq-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .arq-route { stroke: rgb(35 31 32 / 0.25); stroke-width: 2; stroke-dasharray: 4 8; }
+  .arq-line { stroke: #231f20; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .arq-packet { fill: #fcba28; stroke: #231f20; stroke-width: 3; opacity: 0; }
+  .arq-node {
+    position: absolute; transform: translate(-50%, -50%); width: 46%; padding: 0.45rem 0.6rem;
+    display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.72rem; font-weight: 600; line-height: 1.2;
+    background: #fffdf5; border: 2px solid #231f20; border-radius: 0.6rem; box-shadow: 3px 3px 0 #231f20;
+    transition: background-color 300ms ease, transform 300ms ease;
+  }
+  @media (min-width: 768px) { .arq-node { font-size: 0.8rem; } }
+  .arq-node b { font-family: 'Paytone One', sans-serif; font-weight: 400; font-size: 0.7rem; }
+  .arq-node.is-on { background: #fcba28; }
+
+  /* Escritorio con movimiento: tarjetas apiladas dentro de un escenario fijado (clase la pone journey.ts). */
+  .arq.is-pinned .arq-stage { height: 100vh; }
+  .arq.is-pinned .arq-stack { position: relative; height: 100%; display: block; }
+  .arq.is-pinned .arq-card {
+    position: absolute; left: 1.5rem; right: 6rem; top: 6.5rem; bottom: 2.5rem;
+    transform-origin: 50% 0%; will-change: transform;
+  }
+  .arq.is-pinned .arq-diagram { max-width: none; height: 100%; width: auto; aspect-ratio: 4 / 5; }
+</style>

@@ -1,58 +1,142 @@
 ---
-// Método en 4 pasos (mismo orden que el recorrido de arriba).
+import ChapterLabel from '../journey/ChapterLabel.astro';
+
+// Capítulo 02. En escritorio la sección se fija y el scroll recorre los 4 pasos: cada paso enciende
+// su escena del recorrido en el "monitor" de la derecha. En mobile cada paso lleva su imagen.
 const pasos = [
   {
     n: '01',
     t: 'Diagnóstico',
     d: 'Relevamos tus procesos, tus sistemas y tus datos. Sale un mapa de qué conviene automatizar, qué no y cuánto cuesta.',
-    color: 'hsl(var(--primary))',
+    img: 'scene1',
   },
   {
     n: '02',
     t: 'Ordenar la información',
     d: 'Mails, documentos y notas pasan a una base ordenada: un second brain por persona y un company brain para todos.',
-    color: 'hsl(var(--card))',
+    img: 'scene2',
   },
   {
     n: '03',
     t: 'Agentes trabajando',
     d: 'Agentes de IA operan sobre esa base y hacen el trabajo repetitivo. Claude, Codex, Orca, Grok Bot o n8n, según el caso.',
-    color: 'hsl(var(--card))',
+    img: 'scene4',
   },
   {
     n: '04',
     t: 'Acompañar con reglas claras',
     d: 'Contextos separados, claves protegidas, aprobación humana y buenas prácticas escritas. Me quedo mientras tu equipo lo adopta.',
-    color: 'hsl(var(--card))',
+    img: 'scene5',
   },
 ];
 ---
 
-<section id="como-funciona" class="py-20 sm:py-28 lg:py-36">
-  <div class="container mx-auto px-6">
-    <div class="flex items-center gap-4 mb-8 reveal">
-      <span class="w-12 h-px" style="background:hsl(var(--foreground))"></span>
-      <span class="text-sm uppercase tracking-widest font-medium">Cómo trabajo</span>
-    </div>
+<section id="como-funciona" class="metodo" data-metodo data-chapter>
+  <div class="metodo-pin" data-metodo-pin>
+    <div class="container mx-auto px-6 metodo-grid">
+      <div class="metodo-left min-w-0">
+        <ChapterLabel n={2} label="Cómo trabajo" class="mb-8" />
+        <h2 class="font-display text-display-md font-bold glow-text" data-j-reveal>
+          No vendo una herramienta. Te ayudo a tener una solución.
+        </h2>
+        <p class="text-lg max-w-xl mt-6" style="color:hsl(var(--muted-foreground))" data-j-reveal>
+          Las herramientas cambian cada mes. Lo que queda es tu información ordenada, procesos que corren
+          solos y un equipo que sabe cómo usarlos. Por eso trabajo en cuatro pasos, siempre en ese orden.
+        </p>
 
-    <div class="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-20 items-end mb-14 lg:mb-20">
-      <h2 class="font-display text-display-md font-bold glow-text reveal">
-        No vendo una herramienta. Te ayudo a tener una solución.
-      </h2>
-      <p class="text-lg max-w-xl reveal" style="color:hsl(var(--muted-foreground))">
-        Las herramientas cambian cada mes. Lo que queda es tu información ordenada, procesos que corren
-        solos y un equipo que sabe cómo usarlos. Por eso trabajo en cuatro pasos, siempre en ese orden.
-      </p>
-    </div>
+        <ol class="metodo-steps mt-10">
+          {pasos.map((p, i) => (
+            <li class:list={['metodo-step', i === 0 && 'is-active']} data-metodo-step>
+              <div class="metodo-step-head">
+                <span class="metodo-n font-display">{p.n}</span>
+                <h3 class="font-display text-xl lg:text-2xl">{p.t}</h3>
+              </div>
+              <div class="metodo-step-body">
+                <div>
+                  <img class="metodo-step-img" src={`/video/landing/${p.img}-720.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                  <p class="metodo-step-text">{p.d}</p>
+                </div>
+              </div>
+              <span class="metodo-step-bar" aria-hidden="true"><span data-metodo-bar></span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-      {pasos.map((p, i) => (
-        <li class="card-brutal reveal flex flex-col p-6 lg:p-7 min-w-0" style={`background:${p.color};transition-delay:${i * 90}ms`}>
-          <span class="font-display text-5xl lg:text-6xl leading-none" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--foreground))'}>{p.n}</span>
-          <h3 class="font-display text-xl lg:text-2xl mt-6 mb-3" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--foreground))'}>{p.t}</h3>
-          <p class="text-sm lg:text-base leading-relaxed" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--muted-foreground))'}>{p.d}</p>
-        </li>
-      ))}
-    </ol>
+      <div class="metodo-right" aria-hidden="true">
+        <div class="metodo-monitor">
+          {pasos.map((p, i) => (
+            <img
+              data-metodo-img
+              class:list={['metodo-img', i === 0 && 'is-active']}
+              src={`/video/landing/${p.img}.webp`}
+              alt=""
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+          <span class="metodo-chip" data-metodo-chip>{pasos[0].n} · {pasos[0].t}</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .metodo { padding: 5rem 0; }
+  .metodo-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .metodo-right { display: none; }
+
+  .metodo-steps { display: grid; gap: 0.25rem; }
+  .metodo-step { position: relative; padding: 1rem 0 1.1rem; border-top: 2px solid hsl(var(--foreground) / 0.15); }
+  .metodo-step-head { display: flex; align-items: baseline; gap: 1rem; }
+  .metodo-n { font-size: 1.1rem; min-width: 2.4rem; color: hsl(var(--foreground)); }
+  .metodo-step h3 { color: hsl(var(--foreground)); }
+  .metodo-step-img {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 1rem 0 0.75rem;
+    border: 2px solid hsl(var(--foreground)); border-radius: 0.6rem; box-shadow: 4px 4px 0 hsl(var(--foreground));
+  }
+  .metodo-step-text { color: hsl(var(--muted-foreground)); max-width: 34rem; padding-left: 3.4rem; }
+  .metodo-step-bar { display: none; }
+
+  @media (min-width: 1024px) {
+    .metodo { padding: 0; }
+    .metodo-pin { min-height: 100vh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+    .metodo-grid { grid-template-columns: 1fr 1.15fr; gap: 4.5rem; }
+    .metodo-right { display: block; }
+    .metodo-step-img { display: none; }
+
+    /* Acordeón: solo el paso activo muestra su texto. */
+    .metodo.is-pinned .metodo-step-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .metodo.is-pinned .metodo-step-body > div { overflow: hidden; }
+    .metodo.is-pinned .metodo-step.is-active .metodo-step-body { grid-template-rows: 1fr; }
+    .metodo-step-text { padding-top: 0.5rem; }
+    .metodo.is-pinned .metodo-step { opacity: 0.45; transition: opacity 500ms ease; }
+    .metodo.is-pinned .metodo-step.is-active { opacity: 1; }
+    .metodo.is-pinned .metodo-step.is-active .metodo-n {
+      background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border: 2px solid hsl(var(--foreground));
+      border-radius: 9999px; text-align: center; box-shadow: 2px 2px 0 hsl(var(--foreground));
+    }
+    .metodo.is-pinned .metodo-step-bar { display: block; position: absolute; left: 0; right: 0; top: -2px; height: 2px; }
+    .metodo-step-bar > span { display: block; height: 100%; background: hsl(var(--foreground)); transform-origin: left; transform: scaleX(0); }
+  }
+
+  .metodo-monitor {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #f9f1dc;
+    border: 2.5px solid hsl(var(--foreground)); border-radius: 1rem; box-shadow: 8px 8px 0 hsl(var(--foreground));
+  }
+  .metodo-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transform: scale(1.06); transition: opacity 700ms ease, transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .metodo-img.is-active { opacity: 1; transform: scale(1); }
+  .metodo-chip {
+    position: absolute; left: 1rem; bottom: 1rem; padding: 0.35rem 0.85rem; border-radius: 9999px;
+    font-size: 0.8rem; font-weight: 700; background: #fcba28; color: #231f20; border: 2px solid #231f20; box-shadow: 3px 3px 0 #231f20;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .metodo-img, .metodo-step-body { transition: none; }
+  }
+</style>

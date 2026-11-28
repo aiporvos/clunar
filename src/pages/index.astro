@@ -5,10 +5,11 @@ import Footer from '../components/layout/Footer.astro';
 import ScrollWorld from '../components/landing/ScrollWorld.astro';
 import Metodo from '../components/landing/Metodo.astro';
 import Biblioteca from '../components/landing/Biblioteca.astro';
-import QuienSoy from '../components/sections/QuienSoy.astro';
+import QuienSoy from '../components/journey/QuienSoy.astro';
 import Tender from '../components/sections/Tender.astro';
-import CasesCarousel from '../components/sections/CasesCarousel.astro';
-import ParaQuien from '../components/sections/ParaQuien.astro';
+import Arquitecturas from '../components/journey/Arquitecturas.astro';
+import JourneyRail from '../components/journey/JourneyRail.astro';
+import ParaQuien from '../components/journey/ParaQuien.astro';
 import Contacto from '../components/sections/Contacto.astro';
 import Marquee from '../components/sections/Marquee.astro';
 
@@ -38,12 +39,13 @@ const jsonLd = {
   </Fragment>
 
   <Nav />
-  <main>
+  <main data-journey="capitulos-v2">
+    <JourneyRail />
     <ScrollWorld />
     <Metodo />
     <QuienSoy />
     <Tender />
-    <CasesCarousel />
+    <Arquitecturas />
     <Biblioteca />
     <ParaQuien />
     <Marquee words={['CLAUDE', 'CODEX', 'ORCA', 'GROK BOT', 'n8n', 'OBSIDIAN', 'MCP', 'DOCKER']} direction={-1} />
@@ -57,6 +59,7 @@ const jsonLd = {
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { initWorld } from '../scripts/world';
+  import { initJourney } from '../scripts/journey';
 
   gsap.registerPlugin(ScrollTrigger);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,4 +81,5 @@ const jsonLd = {
 
   const world = document.querySelector<HTMLElement>('[data-world]');
   if (world) initWorld(world, reduceMotion);
+  initJourney();
 </script>

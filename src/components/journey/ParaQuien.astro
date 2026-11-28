@@ -1,0 +1,81 @@
+---
+import ChapterLabel from './ChapterLabel.astro';
+
+// Capítulo 07. El título queda fijo a la izquierda (con la vitrina del recorrido: datos cuidados)
+// y cada perfil pasa como un capítulo corto; el que está en el centro se enciende.
+const audiences = [
+  'Empresas que quieren adoptar IA pero no están dispuestas a subir sus datos a cualquier lado.',
+  'PYMEs que ya facturan y necesitan escalar la operación sin escalar el headcount.',
+  'Estudios jurídicos y profesionales con conocimiento propio que debería ser consultable, no archivado.',
+  'Clínicas y servicios de salud donde los datos sensibles exigen gobernanza estricta.',
+  'E-commerce y retail con atención, stock y facturación que no conversan entre sí.',
+  'Organizaciones con sistemas legacy (ERP, CRM, facturación) que nadie quiere tocar, y que yo integro sin romper.',
+];
+const quote = '"No necesitás un equipo técnico para empezar. Necesitás un proceso concreto y ganas de resolverlo bien."';
+---
+<section id="para-quien" class="pq py-20 sm:py-28 lg:py-36" data-pq data-chapter>
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="pq-left min-w-0">
+        <ChapterLabel n={7} label="¿Para Quién?" class="mb-8" />
+        <h2 class="font-display text-display-md font-bold glow-text mb-6" data-j-reveal>Para empresas que quieren usar IA sin regalar sus datos</h2>
+        <p class="text-lg" style="color:hsl(var(--muted-foreground))" data-j-reveal>Si tu operación tiene procesos que duelen y datos que cuidar, este es el enfoque.</p>
+        <p class="pq-quote text-lg lg:text-xl italic mt-6" data-pq-quote>
+          {quote.split(' ').map((w) => <span data-pq-word>{w} </span>)}
+        </p>
+        <div class="pq-vitrina" aria-hidden="true">
+          <img src="/video/landing/scene5-720.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" data-pq-img />
+        </div>
+      </div>
+
+      <ol class="pq-list min-w-0">
+        {audiences.map((a, i) => (
+          <li class="pq-item" data-pq-item>
+            <span class="pq-n font-display">{String(i + 1).padStart(2, '0')}</span>
+            <p>{a}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="text-center mt-20 lg:mt-28" data-j-reveal>
+      <h3 class="font-display text-2xl font-bold mb-4">¿Tu caso se parece a alguno?</h3>
+      <p class="max-w-xl mx-auto mb-8" style="color:hsl(var(--muted-foreground))">
+        Contame el proceso que te duele y lo evaluamos juntos. El diagnóstico inicial no tiene costo. Y si automatizar no es la respuesta, te lo digo.
+      </p>
+      <a href="#contacto"
+         data-magnetic
+         class="btn-brutal btn-shine group inline-flex items-center gap-2 px-8 py-3 text-sm"
+         style="background:hsl(var(--primary));color:hsl(var(--primary-foreground))">
+        Contame tu caso
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) { .pq-left { position: sticky; top: 7rem; } }
+  .pq-quote { color: hsl(var(--foreground)); }
+  .pq-vitrina {
+    margin-top: 2rem; overflow: hidden; aspect-ratio: 16 / 9; display: none;
+    border: 2.5px solid hsl(var(--foreground)); border-radius: 1rem; box-shadow: 6px 6px 0 hsl(var(--foreground)); background: #f9f1dc;
+  }
+  @media (min-width: 1024px) { .pq-vitrina { display: block; } }
+  .pq-vitrina img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+
+  .pq-list { display: grid; gap: 1rem; }
+  @media (min-width: 1024px) { .pq-list { gap: 1.25rem; padding: 4rem 0 8rem; } }
+  .pq-item {
+    display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem 1.4rem;
+    background: hsl(var(--card)); border: 2.5px solid hsl(var(--foreground)); border-radius: 1rem; box-shadow: 4px 4px 0 hsl(var(--foreground));
+    transition: background-color 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
+  }
+  @media (min-width: 1024px) { .pq-item { padding: 1.75rem 1.75rem; } .pq-item p { font-size: 1.125rem; } }
+  .pq-n { font-size: 1.6rem; line-height: 1; min-width: 2.6rem; color: hsl(var(--muted-foreground)); transition: color 400ms ease; }
+  .pq-item.is-active { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); transform: translate(-3px, -3px); box-shadow: 7px 7px 0 hsl(var(--foreground)); }
+  .pq-item.is-active .pq-n { color: hsl(var(--primary-foreground)); }
+  @media (prefers-reduced-motion: reduce) { .pq-item, .pq-n { transition: none; } }
+</style>

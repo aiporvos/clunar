@@ -55,24 +55,7 @@ const clips = ESCENAS.filter((e) => e.clip);
     <div aria-hidden="true" class="veil-top"></div>
     <div aria-hidden="true" class="veil-text"></div>
 
-    <!-- Riel de escenas. -->
-    <nav aria-label="Escenas del recorrido" class="rail absolute top-1/2 right-6 hidden -translate-y-1/2 lg:block xl:right-10">
-      <ol class="relative flex flex-col items-end gap-4">
-        <span aria-hidden="true" class="rail-track absolute top-3 right-1 bottom-3 w-[2px] translate-x-1/2">
-          <span data-rail-fill class="rail-fill absolute inset-0 origin-top scale-y-0"></span>
-        </span>
-        {
-          ESCENAS.map((e, i) => (
-            <li>
-              <a href={`#${e.id}`} data-goto aria-current={i === 0 ? 'true' : 'false'} class="rail-link group flex h-6 items-center gap-3">
-                <span class="rail-label">{e.lugar}</span>
-                <span class="rail-dot" />
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
+    <!-- El riel de escenas ahora es global (journey/JourneyRail.astro) y cubre toda la home. -->
 
     <p data-hint aria-hidden="true" class="hint absolute right-10 bottom-10 hidden items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] lg:flex">
       Deslizá para recorrer
