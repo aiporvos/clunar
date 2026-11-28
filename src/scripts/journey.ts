@@ -71,7 +71,7 @@ function metodo(desktop: boolean) {
   ScrollTrigger.create({
     trigger: sec,
     start: 'top top',
-    end: () => `+=${window.innerHeight * 2.6}`,
+    end: () => `+=${window.innerHeight * 1.2}`,
     pin: true,
     anticipatePin: 1,
     invalidateOnRefresh: true,
@@ -139,9 +139,9 @@ function arquitecturas(desktop: boolean) {
       scrollTrigger: {
         trigger: $('[data-arq-stage]', sec),
         start: 'top top',
-        end: () => `+=${window.innerHeight * 4.2}`,
+        end: () => `+=${window.innerHeight * 2}`,
         pin: true,
-        scrub: 0.6,
+        scrub: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
@@ -153,11 +153,11 @@ function arquitecturas(desktop: boolean) {
       }
       tl.to(flows[i].o, { t: 1, duration: 1.3, ease: 'none', onUpdate: flows[i].upd });
     });
-    tl.to({}, { duration: 0.35 });
+    tl.to({}, { duration: 0.15 });
   } else {
     cards.forEach((card, i) => {
       const diagram = $('[data-arq-diagram]', card)!;
-      gsap.to(flows[i].o, { t: 1, ease: 'none', onUpdate: flows[i].upd, scrollTrigger: { trigger: diagram, start: 'top 80%', end: 'bottom 60%', scrub: 0.5 } });
+      gsap.to(flows[i].o, { t: 1, ease: 'none', onUpdate: flows[i].upd, scrollTrigger: { trigger: diagram, start: 'top 80%', end: 'bottom 60%', scrub: true } });
     });
   }
   return () => {
@@ -176,7 +176,7 @@ function biblioteca() {
     rotate: (i: number) => (i % 2 ? 4 : -4),
     stagger: 0.08,
     ease: 'power2.out',
-    scrollTrigger: { trigger: books[0].parentElement, start: 'top 90%', end: 'top 50%', scrub: 0.6 },
+    scrollTrigger: { trigger: books[0].parentElement, start: 'top 90%', end: 'top 50%', scrub: true },
   });
 }
 
@@ -199,7 +199,7 @@ function avion(desktop: boolean) {
     { x: () => -window.innerWidth * (desktop ? 0.75 : 0.6), y: desktop ? 260 : 140, rotate: 22, scale: 0.55 },
     {
       x: 0, y: 0, rotate: -6, scale: 1, ease: 'power2.out',
-      scrollTrigger: { trigger: '[data-contacto]', start: 'top bottom', end: desktop ? 'top 20%' : 'top 35%', scrub: 0.8, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '[data-contacto]', start: 'top bottom', end: desktop ? 'top 20%' : 'top 35%', scrub: true, invalidateOnRefresh: true },
     },
   );
 }

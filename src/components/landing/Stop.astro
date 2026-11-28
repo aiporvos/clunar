@@ -17,7 +17,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   id={escena.id}
   data-stop
   data-focus={escena.focus}
-  class:list={['stop pointer-events-none flex flex-col justify-end', index === 0 && 'is-current', index === 0 ? 'stop-first' : 'stop-rest']}
+  class:list={['stop pointer-events-none flex flex-col justify-end', index === 0 && 'is-current', index === 0 ? 'stop-first' : index === ESCENAS.length - 1 ? 'stop-last' : 'stop-rest']}
 >
   <div class="stop-body pointer-events-auto sticky bottom-0 flex w-full max-w-2xl xl:max-w-3xl flex-col items-start px-5 pt-24 pb-10 sm:px-10 md:pb-14 lg:px-16 xl:px-20">
     <p class="stop-meta flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em]">
@@ -31,8 +31,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </article>
 
 <style>
-  .stop-rest { min-height: 190svh; }
-  .stop-first { min-height: 160svh; }
+  /* Distancia de scroll por escena (~85vh por clip). La última es más larga: el recorrido termina
+     cuando el fondo de la sección toca el fondo de la pantalla, así que necesita más de 100svh. */
+  .stop-rest { min-height: 85svh; }
+  .stop-first { min-height: 100svh; }
+  .stop-last { min-height: 130svh; }
+  /* En mobile el texto ocupa más alto de pantalla: un poco más de recorrido para que no se monte sobre la imagen. */
+  @media (max-width: 767px) { .stop-rest { min-height: 95svh; } }
 
   .stop-meta { color: rgb(35 31 32 / 0.6); }
   .stop-dot {

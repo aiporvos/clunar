@@ -39,7 +39,7 @@ const jsonLd = {
   </Fragment>
 
   <Nav />
-  <main data-journey="capitulos-v2">
+  <main data-journey="capitulos-v3-corto">
     <JourneyRail />
     <ScrollWorld />
     <Metodo />
@@ -73,7 +73,7 @@ const jsonLd = {
 
   // Lenis + ScrollTrigger en el mismo reloj (el scrub del recorrido depende de esto)
   if (!reduceMotion) {
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true, anchors: true });
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
