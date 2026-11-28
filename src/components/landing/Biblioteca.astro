@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import { TOTAL_TEMAS } from '../../data/guia-consultoria';
+
+// Segundo carril de la home: lo que comparto, como libros en un estante.
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime())
+  .slice(0, 5);
+
+const tapas = ['#f38ba3', '#12b5e5', '#0ba95b', '#fc7428', '#7b5ea7'];
+const libros = [
+  {
+    href: '/guias/consultoria-ia',
+    tipo: `Guía · ${TOTAL_TEMAS} temas`,
+    titulo: 'Consultoría IA con Claude',
+    color: '#fcba28',
+    tinta: '#231f20',
+    destacado: true,
+  },
+  ...posts.map((p, i) => ({
+    href: `/blog/${p.slug}`,
+    tipo: p.data.category || p.data.tags?.[0] || 'Blog',
+    titulo: p.data.title,
+    color: tapas[i % tapas.length],
+    tinta: i % tapas.length === 0 || i % tapas.length === 1 ? '#231f20' : '#fff',
+    destacado: false,
+  })),
+];
+---
+
+<section id="biblioteca" class="py-20 sm:py-28 lg:py-36" style="background:hsl(var(--secondary)/0.35)">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center gap-4 mb-8 reveal">
+      <span class="w-12 h-px" style="background:hsl(var(--foreground))"></span>
+      <span class="text-sm uppercase tracking-widest font-medium">Biblioteca</span>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+      <div class="max-w-2xl reveal">
+        <h2 class="font-display text-display-md font-bold glow-text mb-4">Lo que aprendo, lo dejo escrito.</h2>
+        <p class="text-lg" style="color:hsl(var(--muted-foreground))">
+          Guías y artículos gratis, con lo mismo que uso en los proyectos: prompts, flujos y decisiones
+          explicadas. Para que puedas empezar solo, o llegar al diagnóstico con las preguntas claras.
+        </p>
+      </div>
+      <a href="/blog" class="btn-brutal self-start md:self-auto px-6 py-3 text-xs sm:text-sm reveal" style="background:hsl(var(--card));color:hsl(var(--foreground))">
+        Ver todo el blog
+      </a>
+    </div>
+
+    <div class="shelf reveal">
+      <ul class="books">
+        {libros.map((l) => (
+          <li class:list={['book-wrap', l.destacado && 'book-wrap--featured']}>
+            <a href={l.href} class="book" style={`--tapa:${l.color};--tinta:${l.tinta}`}>
+              <span class="book-spine" aria-hidden="true"></span>
+              <span class="book-type">{l.tipo}</span>
+              <span class="book-title font-display">{l.titulo}</span>
+              <span class="book-cta">{l.destacado ? 'Abrir la guía' : 'Leer'} →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="shelf-board" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .books {
+    display: grid; gap: 1.25rem; align-items: end;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 768px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .books { grid-template-columns: 1.35fr repeat(5, minmax(0, 1fr)); gap: 1rem; } }
+
+  .book-wrap { min-width: 0; }
+  .book-wrap--featured { grid-column: 1 / -1; }
+  @media (min-width: 1024px) { .book-wrap--featured { grid-column: auto; } }
+
+  .book {
+    position: relative; display: flex; flex-direction: column; gap: 0.6rem;
+    aspect-ratio: 3 / 4; padding: 1.1rem 1rem 1rem 1.5rem; overflow: hidden;
+    background: var(--tapa); color: var(--tinta);
+    border: 2px solid #231f20; border-radius: 0.35rem 0.6rem 0.6rem 0.35rem;
+    box-shadow: 4px 4px 0 #231f20;
+    transform-origin: bottom center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+  .book-wrap--featured .book { aspect-ratio: auto; min-height: 12rem; }
+  @media (min-width: 1024px) { .book-wrap--featured .book { aspect-ratio: 3 / 4; min-height: 0; } }
+
+  .book:hover, .book:focus-visible { transform: translateY(-10px) rotate(-2deg); box-shadow: 7px 9px 0 #231f20; }
+  .book-spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0.55rem;
+    background: rgb(0 0 0 / 0.22); border-right: 2px solid #231f20;
+  }
+  .book-type { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.85; }
+  .book-title {
+    font-size: 1.05rem; line-height: 1.12;
+    display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .book-wrap--featured .book-title { font-size: 1.6rem; }
+  .book-cta { margin-top: auto; font-size: 0.8rem; font-weight: 700; }
+
+  .shelf-board {
+    height: 14px; margin-top: -2px; border: 2px solid hsl(var(--foreground)); border-radius: 3px;
+    background: hsl(var(--foreground)); box-shadow: 0 6px 0 hsl(var(--foreground) / 0.18);
+  }
+  @media (max-width: 1023px) { .shelf-board { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book:hover, .book:focus-visible { transform: none; }
+  }
+</style>

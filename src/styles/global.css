@@ -73,7 +73,7 @@
 
   * { box-sizing: border-box; }
 
-  html { overflow-x: hidden; scroll-behavior: smooth; }
+  html { overflow-x: hidden; overflow-x: clip; scroll-behavior: smooth; }
 
   body {
     background-color: hsl(var(--background));
@@ -81,6 +81,9 @@
     font-family: 'Outfit', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    /* clip (no hidden) donde se soporta: hidden convierte a body en contenedor de scroll y
+       rompe position: sticky (el recorrido de la home depende de eso). */
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -1,0 +1,58 @@
+---
+// Método en 4 pasos (mismo orden que el recorrido de arriba).
+const pasos = [
+  {
+    n: '01',
+    t: 'Diagnóstico',
+    d: 'Relevamos tus procesos, tus sistemas y tus datos. Sale un mapa de qué conviene automatizar, qué no y cuánto cuesta.',
+    color: 'hsl(var(--primary))',
+  },
+  {
+    n: '02',
+    t: 'Ordenar la información',
+    d: 'Mails, documentos y notas pasan a una base ordenada: un second brain por persona y un company brain para todos.',
+    color: 'hsl(var(--card))',
+  },
+  {
+    n: '03',
+    t: 'Agentes trabajando',
+    d: 'Agentes de IA operan sobre esa base y hacen el trabajo repetitivo. Claude, Codex, Orca, Grok Bot o n8n, según el caso.',
+    color: 'hsl(var(--card))',
+  },
+  {
+    n: '04',
+    t: 'Acompañar con reglas claras',
+    d: 'Contextos separados, claves protegidas, aprobación humana y buenas prácticas escritas. Me quedo mientras tu equipo lo adopta.',
+    color: 'hsl(var(--card))',
+  },
+];
+---
+
+<section id="como-funciona" class="py-20 sm:py-28 lg:py-36">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center gap-4 mb-8 reveal">
+      <span class="w-12 h-px" style="background:hsl(var(--foreground))"></span>
+      <span class="text-sm uppercase tracking-widest font-medium">Cómo trabajo</span>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-20 items-end mb-14 lg:mb-20">
+      <h2 class="font-display text-display-md font-bold glow-text reveal">
+        No vendo una herramienta. Te ayudo a tener una solución.
+      </h2>
+      <p class="text-lg max-w-xl reveal" style="color:hsl(var(--muted-foreground))">
+        Las herramientas cambian cada mes. Lo que queda es tu información ordenada, procesos que corren
+        solos y un equipo que sabe cómo usarlos. Por eso trabajo en cuatro pasos, siempre en ese orden.
+      </p>
+    </div>
+
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+      {pasos.map((p, i) => (
+        <li class="card-brutal reveal flex flex-col p-6 lg:p-7 min-w-0" style={`background:${p.color};transition-delay:${i * 90}ms`}>
+          <span class="font-display text-5xl lg:text-6xl leading-none" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--foreground))'}>{p.n}</span>
+          <h3 class="font-display text-xl lg:text-2xl mt-6 mb-3" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--foreground))'}>{p.t}</h3>
+          <p class="text-sm lg:text-base leading-relaxed" style={i === 0 ? 'color:hsl(var(--primary-foreground))' : 'color:hsl(var(--muted-foreground))'}>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import { ESCENAS } from '../../data/landing';
+
+// Una escena del recorrido. El artículo marca la distancia de scroll; el texto queda abajo a la izquierda
+// mientras la cámara avanza y sale empujado por la escena siguiente.
+interface Props {
+  index: number;
+  eyebrow?: string;
+}
+
+const { index, eyebrow } = Astro.props;
+const escena = ESCENAS[index];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<article
+  id={escena.id}
+  data-stop
+  data-focus={escena.focus}
+  class:list={['stop pointer-events-none flex flex-col justify-end', index === 0 && 'is-current', index === 0 ? 'stop-first' : 'stop-rest']}
+>
+  <div class="stop-body pointer-events-auto sticky bottom-0 flex w-full max-w-2xl xl:max-w-3xl flex-col items-start px-5 pt-24 pb-10 sm:px-10 md:pb-14 lg:px-16 xl:px-20">
+    <p class="stop-meta flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em]">
+      <span class="tabular-nums">{pad(index + 1)} / {pad(ESCENAS.length)}</span>
+      <span aria-hidden="true" class="stop-dot"></span>
+      <span>{escena.lugar}</span>
+    </p>
+    {eyebrow && <p class="stop-eyebrow mt-4 text-xs font-bold uppercase tracking-[0.18em]">{eyebrow}</p>}
+    <slot />
+  </div>
+</article>
+
+<style>
+  .stop-rest { min-height: 190svh; }
+  .stop-first { min-height: 160svh; }
+
+  .stop-meta { color: rgb(35 31 32 / 0.6); }
+  .stop-dot {
+    width: 0.4rem; height: 0.4rem; border-radius: 9999px;
+    background: #fcba28; outline: 1.5px solid #231f20;
+  }
+  .stop-eyebrow {
+    display: inline-block;
+    color: #231f20;
+    background: #fcba28;
+    border: 2px solid #231f20;
+    border-radius: 9999px;
+    padding: 0.3rem 0.8rem;
+    box-shadow: 3px 3px 0 #231f20;
+  }
+
+  :global(.js) .stop-body > :global(*) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.js) .stop.is-current .stop-body > :global(*),
+  :global(.js) .stop-body:focus-within > :global(*) {
+    opacity: 1;
+    transform: none;
+    transition-duration: 1000ms;
+  }
+
+  .stop.is-current .stop-body > :global(:nth-child(2)) { transition-delay: 70ms; }
+  .stop.is-current .stop-body > :global(:nth-child(3)) { transition-delay: 140ms; }
+  .stop.is-current .stop-body > :global(:nth-child(4)) { transition-delay: 210ms; }
+  .stop.is-current .stop-body > :global(:nth-child(5)) { transition-delay: 280ms; }
+  .stop.is-current .stop-body > :global(:nth-child(6)) { transition-delay: 350ms; }
+  .stop.is-current .stop-body > :global(:nth-child(7)) { transition-delay: 420ms; }
+
+  :global(.js) .stop:not(.is-current) .stop-body:not(:focus-within) { pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .stop-body > :global(*) { transform: none; }
+  }
+</style>

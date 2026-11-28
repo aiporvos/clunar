@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/layout/Nav.astro';
 import Footer from '../components/layout/Footer.astro';
-import Hero from '../components/sections/Hero.astro';
+import ScrollWorld from '../components/landing/ScrollWorld.astro';
+import Metodo from '../components/landing/Metodo.astro';
+import Biblioteca from '../components/landing/Biblioteca.astro';
 import QuienSoy from '../components/sections/QuienSoy.astro';
 import Tender from '../components/sections/Tender.astro';
 import CasesCarousel from '../components/sections/CasesCarousel.astro';
-import ComoTrabajo from '../components/sections/ComoTrabajo.astro';
 import ParaQuien from '../components/sections/ParaQuien.astro';
-import BlogPreview from '../components/sections/BlogPreview.astro';
 import Contacto from '../components/sections/Contacto.astro';
 import Marquee from '../components/sections/Marquee.astro';
 
@@ -27,44 +27,55 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Claudio Luna | Sistemas, e-commerce e IA | cluna.ar"
-  description="Ingeniero en informática. Desarrollo de software, e-commerce y gestión de proyectos, hoy también sistemas con IA. Esto es lo que voy compartiendo en el camino."
+  title="Claudio Luna | Consultoría en IA para empresas | cluna.ar"
+  description="Ordeno la información de tu empresa y pongo agentes de IA a trabajar sobre ella, con reglas claras y tus datos bajo tu control. Empezamos por un diagnóstico."
 >
   <Fragment slot="head">
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" as="image" href="/video/landing/scene0.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/video/landing/scene0-720.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
   <Nav />
   <main>
-    <Hero />
+    <ScrollWorld />
+    <Metodo />
     <QuienSoy />
-    <Marquee words={['SISTEMAS', 'E-COMMERCE', 'GESTIÓN DE PROYECTOS', 'IA', 'DESARROLLO', 'AUTOMATIZACIÓN']} direction={1} />
-    <BlogPreview />
-    <ComoTrabajo />
     <Tender />
     <CasesCarousel />
+    <Biblioteca />
     <ParaQuien />
-    <Marquee words={['n8n', 'MCP', 'QDRANT', 'SUPABASE', 'DOCKER', 'CLAUDE', 'LANGCHAIN']} direction={-1} />
+    <Marquee words={['CLAUDE', 'CODEX', 'ORCA', 'GROK BOT', 'n8n', 'OBSIDIAN', 'MCP', 'DOCKER']} direction={-1} />
     <Contacto />
   </main>
   <Footer />
 </BaseLayout>
 
 <script>
-  // Smooth scroll reveal
+  import Lenis from 'lenis';
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { initWorld } from '../scripts/world';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal de secciones al entrar en pantalla
   const observer = new IntersectionObserver(
     (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
     { threshold: 0.12 }
   );
   document.querySelectorAll('.reveal, .reveal-x').forEach(el => observer.observe(el));
 
-  // Lenis smooth scroll
-  import('lenis').then(({ default: Lenis }) => {
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }).catch(() => {});
+  // Lenis + ScrollTrigger en el mismo reloj (el scrub del recorrido depende de esto)
+  if (!reduceMotion) {
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true, anchors: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const world = document.querySelector<HTMLElement>('[data-world]');
+  if (world) initWorld(world, reduceMotion);
 </script>

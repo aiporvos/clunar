@@ -1,0 +1,268 @@
+---
+import Stop from './Stop.astro';
+import { ESCENAS, CTA } from '../../data/landing';
+
+const title = 'stop-title font-display mt-5 max-w-xl text-[1.9rem] leading-[1.04] sm:text-[2.6rem] xl:text-[3.3rem]';
+const body = 'stop-text mt-4 max-w-md text-base sm:text-lg';
+const clips = ESCENAS.filter((e) => e.clip);
+---
+
+<section id="recorrido" data-world aria-label="Cómo trabajo, en un recorrido" class="world relative">
+  <!-- Escenario fijo: los clips ocupan toda la pantalla. Debajo, el póster de cada escena (primer fotograma
+       de su clip) para que el video entre sin que se note el cambio. -->
+  <div data-stage class="stage sticky top-0 h-lvh overflow-hidden" style="--focus-x: 50%">
+    <div aria-hidden="true" class="media-box">
+      {
+        ESCENAS.map((e, i) => (
+          <div data-frame class="frame absolute inset-0" style={i === 0 ? undefined : 'opacity: 0'}>
+            <picture>
+              <source media="(max-width: 767px)" srcset={e.posterMobile} type="image/webp" />
+              <img
+                src={e.poster}
+                alt=""
+                width="1920"
+                height="1080"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'low'}
+                decoding="async"
+                class="media"
+              />
+            </picture>
+          </div>
+        ))
+      }
+      <div class="clips absolute inset-0">
+        {
+          clips.map((e) => (
+            <video
+              data-clip
+              data-src={e.clip}
+              data-src-mobile={e.clipMobile}
+              muted
+              playsinline
+              preload="none"
+              disablepictureinpicture
+              disableremoteplayback
+              tabindex="-1"
+              class="clip media absolute inset-0"
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Velos para leer el texto encima de la imagen. -->
+    <div aria-hidden="true" class="veil-top"></div>
+    <div aria-hidden="true" class="veil-text"></div>
+
+    <!-- Riel de escenas. -->
+    <nav aria-label="Escenas del recorrido" class="rail absolute top-1/2 right-6 hidden -translate-y-1/2 lg:block xl:right-10">
+      <ol class="relative flex flex-col items-end gap-4">
+        <span aria-hidden="true" class="rail-track absolute top-3 right-1 bottom-3 w-[2px] translate-x-1/2">
+          <span data-rail-fill class="rail-fill absolute inset-0 origin-top scale-y-0"></span>
+        </span>
+        {
+          ESCENAS.map((e, i) => (
+            <li>
+              <a href={`#${e.id}`} data-goto aria-current={i === 0 ? 'true' : 'false'} class="rail-link group flex h-6 items-center gap-3">
+                <span class="rail-label">{e.lugar}</span>
+                <span class="rail-dot" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <p data-hint aria-hidden="true" class="hint absolute right-10 bottom-10 hidden items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] lg:flex">
+      Deslizá para recorrer
+      <span class="hint-line relative block h-8 w-[2px] overflow-hidden"></span>
+    </p>
+  </div>
+
+  <!-- Escenas: cada una deja su texto abajo a la izquierda mientras el recorrido avanza. -->
+  <div class="relative z-10 -mt-[100lvh]">
+    <Stop index={0}>
+      <h1 class="mt-5">
+        <span class="block text-xs font-bold uppercase tracking-[0.2em] stop-kicker">
+          Claudio Luna · Consultoría en IA para empresas
+        </span>
+        <span class="hero-title font-display mt-4 block max-w-[720px] text-[2.3rem] leading-[0.98] sm:text-[3.4rem] xl:text-[4.4rem]">
+          Tu empresa ya sabe todo lo que necesita.
+          <span class="hl">Solo que no sabe dónde.</span>
+        </span>
+      </h1>
+      <p class={body}>
+        Ordeno la información de tu empresa y pongo agentes de IA a trabajar sobre ella, con reglas claras y
+        tus datos bajo tu control.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={CTA.diagnostico} class="btn-brutal btn-shine px-6 py-3 text-xs sm:text-sm" style="background:#fcba28;color:#231f20;border-color:#231f20;box-shadow:3px 3px 0 #231f20">
+          Agendá tu diagnóstico
+        </a>
+        <a href="#como-funciona" class="stop-link text-sm font-semibold">Ver el método</a>
+      </div>
+    </Stop>
+
+    <Stop index={1} eyebrow="El punto de partida">
+      <h2 class={title}>Mails perdidos. Planillas duplicadas. Todo en la cabeza de una persona.</h2>
+      <p class={body}>
+        No te falta información: te sobra, y está desparramada. Cada pedido frena en el mismo lugar, y
+        siempre depende de alguien.
+      </p>
+    </Stop>
+
+    <Stop index={2} eyebrow="01 Diagnóstico · 02 Ordenar">
+      <h2 class={title}>Ya nadie busca <span class="hl">un mail perdido.</span></h2>
+      <p class={body}>
+        Relevo cómo circula la información y la ordeno en notas conectadas: un second brain por persona, cada
+        dato con su lugar y su contexto.
+      </p>
+    </Stop>
+
+    <Stop index={3} eyebrow="Company brain">
+      <h2 class={title}>Lo que sabe tu equipo <span class="hl">queda en la empresa,</span> aunque alguien se vaya.</h2>
+      <p class={body}>
+        Los second brains de cada persona se suman en una base común que la empresa consulta, versiona y
+        controla. En tu infraestructura, no en la de otro.
+      </p>
+    </Stop>
+
+    <Stop index={4} eyebrow="03 Agentes trabajando">
+      <h2 class={title}>La factura sale sola. <span class="hl">Vos solo aprobás.</span></h2>
+      <p class={body}>
+        Agentes de IA recorren esa base y hacen el trabajo repetitivo: responden mails, emiten comprobantes,
+        cierran tickets.
+      </p>
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Con qué trabajan los agentes">
+        {['Claude', 'Codex', 'Orca', 'Grok Bot', 'n8n'].map((t) => <li class="chip">{t}</li>)}
+      </ul>
+    </Stop>
+
+    <Stop index={5} eyebrow="04 Acompañar con reglas claras">
+      <h2 class={title}>Contextos separados. Claves protegidas. <span class="hl">Siempre con tu aprobación.</span></h2>
+      <ul class="mt-5 grid max-w-md gap-2 text-sm sm:text-base stop-text">
+        <li class="rule"><span class="rule-mark" aria-hidden="true"></span>Cada área ve solo lo suyo.</li>
+        <li class="rule"><span class="rule-mark" aria-hidden="true"></span>Las credenciales no salen de tu infraestructura.</li>
+        <li class="rule"><span class="rule-mark" aria-hidden="true"></span>Ninguna acción sensible corre sin una persona que la apruebe.</li>
+      </ul>
+    </Stop>
+
+    <Stop index={6} eyebrow="El próximo paso">
+      <h2 class={title}>Empezamos por un <span class="hl">diagnóstico</span> de tu empresa.</h2>
+      <p class={body}>
+        Sin costo y sin compromiso: revisamos tus procesos, tus sistemas y tus datos, y te digo qué conviene
+        automatizar, y qué no.
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <img src="/clunar-cut.png" alt="" width="56" height="56" class="avatar" loading="lazy" decoding="async" />
+        <p class="text-sm leading-tight stop-text"><strong class="font-bold" style="color:#231f20">Claudio Luna</strong><br />Ingeniero en informática</p>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href={CTA.diagnostico} class="btn-brutal btn-shine px-6 py-3 text-xs sm:text-sm" style="background:#fcba28;color:#231f20;border-color:#231f20;box-shadow:3px 3px 0 #231f20">
+          Agendá tu diagnóstico
+        </a>
+        <a href={CTA.whatsapp} target="_blank" rel="noopener noreferrer" class="stop-link text-sm font-semibold">Escribime por WhatsApp</a>
+      </div>
+    </Stop>
+  </div>
+</section>
+
+<style>
+  /* El recorrido es una "mesa de luz" crema en los dos temas: las escenas están generadas sobre
+     #f9f4da (BRAND §07), así que el texto va siempre en charcoal. */
+  .world { --ink: #231f20; --paper: #f9f1dc; color: var(--ink); background: var(--paper); }
+  .stage { background: var(--paper); }
+
+  .media-box { position: absolute; inset: 0; }
+  .media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-x) 50%; }
+  .frame { will-change: opacity, transform; }
+
+  .clips { opacity: 0; transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  [data-mode='video'] .clips { opacity: 1; }
+  .clip { visibility: hidden; }
+  .clip.is-shown { visibility: visible; }
+
+  .veil-top {
+    position: absolute; inset: 0 0 auto 0; height: 9rem;
+    background: linear-gradient(to bottom, rgb(249 241 220 / 0.85), transparent);
+  }
+  .veil-text {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--paper) 12%, rgb(249 241 220 / 0.7) 40%, transparent 62%);
+  }
+  @media (min-width: 1024px) {
+    .veil-text {
+      background:
+        linear-gradient(to right, rgb(249 241 220 / 0.92) 0%, rgb(249 241 220 / 0.55) 34%, transparent 58%),
+        linear-gradient(to top, rgb(249 241 220 / 0.8) 0%, transparent 38%);
+    }
+  }
+
+  /* Pantallas verticales: el 16:9 entero no entra, así que se muestra una franja ancha arriba
+     (recorte centrado) y el texto abajo. El borde se funde con el papel. */
+  @media (max-aspect-ratio: 4/5) {
+    .media-box {
+      inset: auto; left: 50%; top: 9svh; width: 170vw; aspect-ratio: 16 / 9; transform: translateX(-50%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+    }
+    .veil-text { background: linear-gradient(to top, var(--paper) 30%, rgb(249 241 220 / 0.6) 50%, transparent 62%); }
+  }
+
+  .rail-track { background: rgb(35 31 32 / 0.18); }
+  .rail-fill { background: var(--ink); }
+  .rail-label {
+    border-radius: 9999px; padding: 0.2rem 0.75rem; font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink);
+    opacity: 0; transform: translateX(0.5rem);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rail-dot {
+    width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--paper); border: 2px solid var(--ink);
+    transition: background-color 500ms ease, transform 500ms ease;
+  }
+  .rail-link:hover .rail-label,
+  .rail-link:focus-visible .rail-label,
+  .rail-link[aria-current='true'] .rail-label { opacity: 1; transform: none; }
+  .rail-link[aria-current='true'] .rail-dot { background: #fcba28; transform: scale(1.35); }
+
+  .hint { color: rgb(35 31 32 / 0.65); }
+  .hint-line { background: rgb(35 31 32 / 0.18); }
+  .hint-line::after {
+    content: ''; position: absolute; inset: 0; background: var(--ink);
+    animation: hint 2400ms cubic-bezier(0.22, 1, 0.36, 1) 3; /* BRAND: nunca loops perpetuos */
+  }
+  @keyframes hint { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+  :global(.stop-kicker) { color: rgb(35 31 32 / 0.7); }
+  :global(.hero-title), :global(.stop-title) { color: var(--ink); letter-spacing: -0.02em; text-wrap: balance; }
+  :global(.stop-text) { color: rgb(35 31 32 / 0.78); }
+  :global(.world .hl) {
+    background: linear-gradient(transparent 58%, #fcba28 58%, #fcba28 92%, transparent 92%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.08em;
+  }
+  :global(.world .chip) {
+    font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 9999px;
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  }
+  :global(.world .rule) { display: flex; align-items: flex-start; gap: 0.6rem; }
+  :global(.world .rule-mark) {
+    flex: none; margin-top: 0.4em; width: 0.7rem; height: 0.7rem; border-radius: 0.2rem;
+    background: #fcba28; border: 2px solid var(--ink);
+  }
+  :global(.world .avatar) {
+    width: 56px; height: 56px; border-radius: 9999px; object-fit: cover; object-position: top;
+    background: #fcba28; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  }
+  :global(.world .stop-link) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  :global(.world .stop-link:hover) { text-decoration-color: #fcba28; }
+
+  /* CSS mínimo de Lenis (el scroll suave del navegador pelea con el de Lenis). */
+  :global(html.lenis), :global(html.lenis body) { height: auto; }
+  :global(.lenis.lenis-smooth) { scroll-behavior: auto !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hint-line::after { animation: none; }
+  }
+</style>
