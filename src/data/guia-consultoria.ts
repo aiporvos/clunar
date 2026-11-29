@@ -1,4 +1,4 @@
-// Guía práctica de consultoría IA con Claude: estructura de bloques y temas.
+// Guía práctica de consultoría IA: estructura de bloques y temas.
 // Cada bloque tiene su página en /guias/consultoria-ia/{slug}. Un tema con `listo: false`
 // aparece en el índice como "próximamente".
 
