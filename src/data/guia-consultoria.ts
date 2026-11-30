@@ -1,4 +1,4 @@
-// Guía práctica de consultoría IA con Claude: estructura de bloques y temas.
+// Guía práctica con Claude: estructura de bloques y temas.
 // Cada bloque tiene su página en /guias/consultoria-ia/{slug}. Un tema con `listo: false`
 // aparece en el índice como "próximamente".
 
@@ -31,7 +31,7 @@ export const BLOQUES: Bloque[] = [
     nivel: 'Nivel 1',
     color: '41 97% 57%',
     temas: [
-      t(1, 'que-es-la-consultoria-ia', 'Qué es la consultoría IA', 'Qué aporta, qué no, y cuándo conviene usar IA en un proceso.', true),
+      t(1, 'que-es-la-consultoria-ia', 'Qué aporta la IA', 'Qué aporta, qué no, y cuándo conviene usar IA en un proceso.', true),
       t(2, 'detectar-oportunidades', 'Detectar oportunidades', 'Encontrar las tareas donde la IA ahorra horas de verdad.', true),
       t(3, 'problema-de-negocio', 'Problema de negocio', 'Separar el síntoma de la causa y escribir el problema en una frase.', true),
       t(4, 'stakeholders', 'Stakeholders', 'Quién decide, quién usa y quién puede frenar el proyecto.', true),

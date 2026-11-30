@@ -21,8 +21,8 @@ const tema = (n: number) => b.temas.find((t) => t.n === n)!;
 ---
 
 <BaseLayout
-  title="Primeros pasos · Guía de consultoría IA con Claude · cluna.ar"
-  description="Cómo arrancar un proyecto de consultoría IA: detectar oportunidades, definir el problema de negocio, los stakeholders, los casos de uso y el alcance. Con ejemplos interactivos y prompts para Claude."
+  title="Primeros pasos · Guía práctica con Claude · cluna.ar"
+  description="Cómo arrancar un proyecto con IA: detectar oportunidades, definir el problema de negocio, los stakeholders, los casos de uso y el alcance. Con ejemplos interactivos y prompts para Claude."
 >
   <Nav />
   <main class="pt-28 pb-16" style={`--bloque: ${b.color}`}>
@@ -31,7 +31,7 @@ const tema = (n: number) => b.temas.find((t) => t.n === n)!;
     <div class="guia-wrap">
       <GuiaTema
         n={1} slug={tema(1).slug} titulo={tema(1).titulo}
-        idea="Consultoría IA no es vender una herramienta. Es entender cómo trabaja un negocio, encontrar dónde se pierde tiempo o plata, y decidir <b>qué parte</b> de ese proceso conviene resolver con IA. A veces es poca. A veces es ninguna."
+        idea="El trabajo no es vender una herramienta. Es entender cómo trabaja un negocio, encontrar dónde se pierde tiempo o plata, y decidir <b>qué parte</b> de ese proceso conviene resolver con IA. A veces es poca. A veces es ninguna."
         analogia={{
           titulo: 'Analogía: el médico, no la farmacia',
           texto: 'La farmacia te vende lo que pedís. El médico primero te revisa, pregunta, pide estudios y recién después receta. Y a veces la receta es "no tomes nada". El consultor IA trabaja como el médico: <b>diagnóstico antes que remedio</b>.',
