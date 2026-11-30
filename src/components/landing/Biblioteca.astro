@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import ChapterLabel from '../journey/ChapterLabel.astro';
-import { TOTAL_TEMAS } from '../../data/guia-consultoria';
 
 // Segundo carril de la home: lo que comparto, como libros en un estante.
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
@@ -10,14 +9,6 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 
 const tapas = ['#f38ba3', '#12b5e5', '#0ba95b', '#fc7428', '#7b5ea7'];
 const libros = [
-  {
-    href: '/guias/consultoria-ia',
-    tipo: `Guía · ${TOTAL_TEMAS} temas`,
-    titulo: 'Guía práctica con Claude',
-    color: '#fcba28',
-    tinta: '#231f20',
-    destacado: true,
-  },
   ...posts.map((p, i) => ({
     href: `/blog/${p.slug}`,
     tipo: p.data.category || p.data.tags?.[0] || 'Blog',
@@ -70,7 +61,7 @@ const libros = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media (min-width: 768px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .books { grid-template-columns: 1.35fr repeat(5, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 1024px) { .books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; } }
 
   .book-wrap { min-width: 0; }
   .book-wrap--featured { grid-column: 1 / -1; }
