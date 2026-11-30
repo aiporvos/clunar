@@ -1,0 +1,117 @@
+{
+  "/images/posts/ai-job-search/coverImage.png": {
+    "webp": "/images/posts/ai-job-search/coverImage.webp",
+    "webp800": "/images/posts/ai-job-search/coverImage-800.webp",
+    "width": 1344
+  },
+  "/images/posts/bot-telegram-n8n-sin-codigo/coverImage.png": {
+    "webp": "/images/posts/bot-telegram-n8n-sin-codigo/coverImage.webp",
+    "webp800": "/images/posts/bot-telegram-n8n-sin-codigo/coverImage-800.webp",
+    "width": 1600
+  },
+  "/images/posts/claude-code-notebooklm-skill-tres-comandos/cover.png": {
+    "webp": "/images/posts/claude-code-notebooklm-skill-tres-comandos/cover.webp",
+    "webp800": "/images/posts/claude-code-notebooklm-skill-tres-comandos/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/claude-dispatch-computer-use/cover.png": {
+    "webp": "/images/posts/claude-dispatch-computer-use/cover.webp",
+    "webp800": "/images/posts/claude-dispatch-computer-use/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/claude-for-small-business-que-sirve-desde-argentina/cover.png": {
+    "webp": "/images/posts/claude-for-small-business-que-sirve-desde-argentina/cover.webp",
+    "webp800": "/images/posts/claude-for-small-business-que-sirve-desde-argentina/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/deepagents-harness-de-agentes-listo-para-usar/cover.png": {
+    "webp": "/images/posts/deepagents-harness-de-agentes-listo-para-usar/cover.webp",
+    "webp800": "/images/posts/deepagents-harness-de-agentes-listo-para-usar/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/design-md-sistemas-de-diseno-para-agentes/coverImage.png": {
+    "webp": "/images/posts/design-md-sistemas-de-diseno-para-agentes/coverImage.webp",
+    "webp800": "/images/posts/design-md-sistemas-de-diseno-para-agentes/coverImage-800.webp",
+    "width": 1200
+  },
+  "/images/posts/documentar-con-drawio-sin-cuenta/cover.png": {
+    "webp": "/images/posts/documentar-con-drawio-sin-cuenta/cover.webp",
+    "webp800": "/images/posts/documentar-con-drawio-sin-cuenta/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/graphify-tu-carpeta-como-grafo-de-conocimiento/cover.png": {
+    "webp": "/images/posts/graphify-tu-carpeta-como-grafo-de-conocimiento/cover.webp",
+    "webp800": "/images/posts/graphify-tu-carpeta-como-grafo-de-conocimiento/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/kokoro-tts-open-source-voz-en-espanol/cover.png": {
+    "webp": "/images/posts/kokoro-tts-open-source-voz-en-espanol/cover.webp",
+    "webp800": "/images/posts/kokoro-tts-open-source-voz-en-espanol/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/liderazgo-en-la-era-de-la-ia-fcai/cover.jpg": {
+    "webp": "/images/posts/liderazgo-en-la-era-de-la-ia-fcai/cover.webp",
+    "webp800": "/images/posts/liderazgo-en-la-era-de-la-ia-fcai/cover-800.webp",
+    "width": 719
+  },
+  "/images/posts/lightpanda-navegador-headless-para-agentes-ia/cover.png": {
+    "webp": "/images/posts/lightpanda-navegador-headless-para-agentes-ia/cover.webp",
+    "webp800": "/images/posts/lightpanda-navegador-headless-para-agentes-ia/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/llmfit-que-modelo-entra-en-tu-maquina/cover.png": {
+    "webp": "/images/posts/llmfit-que-modelo-entra-en-tu-maquina/cover.webp",
+    "webp800": "/images/posts/llmfit-que-modelo-entra-en-tu-maquina/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/localai-tu-propio-servidor-de-ia-sin-gpu/cover.png": {
+    "webp": "/images/posts/localai-tu-propio-servidor-de-ia-sin-gpu/cover.webp",
+    "webp800": "/images/posts/localai-tu-propio-servidor-de-ia-sin-gpu/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/notebooklm-tutor-de-ia-con-tus-propias-fuentes/cover.png": {
+    "webp": "/images/posts/notebooklm-tutor-de-ia-con-tus-propias-fuentes/cover.webp",
+    "webp800": "/images/posts/notebooklm-tutor-de-ia-con-tus-propias-fuentes/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/obsidian-notas-markdown-que-un-agente-opera/cover.png": {
+    "webp": "/images/posts/obsidian-notas-markdown-que-un-agente-opera/cover.webp",
+    "webp800": "/images/posts/obsidian-notas-markdown-que-un-agente-opera/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/ocho-habitos-para-gastar-menos-tokens-en-claude/cover.png": {
+    "webp": "/images/posts/ocho-habitos-para-gastar-menos-tokens-en-claude/cover.webp",
+    "webp800": "/images/posts/ocho-habitos-para-gastar-menos-tokens-en-claude/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/odysseus-workspace-de-ia-self-hosted/cover.png": {
+    "webp": "/images/posts/odysseus-workspace-de-ia-self-hosted/cover.webp",
+    "webp800": "/images/posts/odysseus-workspace-de-ia-self-hosted/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/openwiki-documentacion-que-se-mantiene-sola/cover.png": {
+    "webp": "/images/posts/openwiki-documentacion-que-se-mantiene-sola/cover.webp",
+    "webp800": "/images/posts/openwiki-documentacion-que-se-mantiene-sola/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/orca-varios-agentes-de-codigo-en-paralelo/cover.png": {
+    "webp": "/images/posts/orca-varios-agentes-de-codigo-en-paralelo/cover.webp",
+    "webp800": "/images/posts/orca-varios-agentes-de-codigo-en-paralelo/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/pocket-tts-voz-sin-gpu/cover.png": {
+    "webp": "/images/posts/pocket-tts-voz-sin-gpu/cover.webp",
+    "webp800": "/images/posts/pocket-tts-voz-sin-gpu/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/testsprite-cli-verificar-codigo-de-agentes/cover.png": {
+    "webp": "/images/posts/testsprite-cli-verificar-codigo-de-agentes/cover.webp",
+    "webp800": "/images/posts/testsprite-cli-verificar-codigo-de-agentes/cover-800.webp",
+    "width": 1600
+  },
+  "/images/posts/vllm-servir-tus-propios-modelos-de-ia/coverImage.png": {
+    "webp": "/images/posts/vllm-servir-tus-propios-modelos-de-ia/coverImage.webp",
+    "webp800": "/images/posts/vllm-servir-tus-propios-modelos-de-ia/coverImage-800.webp",
+    "width": 1344
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import coverWebp from '../data/cover-webp.json';
 import NivelBadge from './NivelBadge.astro';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 }
 
 const { title, excerpt, slug, coverImage, publishedAt, tags = [], aiLevel } = Astro.props;
+// Versión WebP de la portada si existe (scripts/optimize-images.mjs); si no, queda el archivo original.
+const webp = coverImage ? (coverWebp as Record<string, { webp: string; webp800: string; width: number }>)[coverImage] : undefined;
 
 const formattedDate = new Date(publishedAt).toLocaleDateString('es-AR', {
   year: 'numeric',
@@ -24,12 +27,16 @@ const formattedDate = new Date(publishedAt).toLocaleDateString('es-AR', {
   {coverImage && (
     <a href={`/blog/${slug}`} class="img-fx block aspect-video relative" style="border-bottom:2px solid hsl(var(--foreground))">
       <div class="img-parallax-layer" data-parallax>
-        <img
-          src={coverImage}
-          alt={title}
-          class="img-glitch w-full h-full object-cover"
-          loading="lazy"
-        />
+        <picture>
+          {webp && <source type="image/webp" srcset={`${webp.webp800} 800w, ${webp.webp} ${webp.width}w`} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />}
+          <img
+            src={coverImage}
+            alt={title}
+            class="img-glitch w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
     </a>
   )}

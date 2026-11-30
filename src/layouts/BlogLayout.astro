@@ -1,4 +1,5 @@
 ---
+import coverWebp from '../data/cover-webp.json';
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/layout/Nav.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -32,6 +33,7 @@ const {
 } = Astro.props;
 
 const siteUrl = import.meta.env.SITE_URL || '';
+const coverAlt = coverImage ? (coverWebp as Record<string, { webp: string; webp800: string; width: number }>)[coverImage] : undefined;
 const fullImageUrl = coverImage ? `${siteUrl}${coverImage}` : undefined;
 const mdPath = `/blog/${slug}.md`;
 
@@ -164,12 +166,16 @@ const jsonLd = {
         <!-- Imagen de portada -->
         {coverImage && (
           <figure class="mb-10">
-            <img
-              src={coverImage}
-              alt={title}
-              class="w-full aspect-video object-cover rounded-2xl"
-              loading="eager"
-            />
+            <picture>
+              {coverAlt && <source type="image/webp" srcset={`${coverAlt.webp800} 800w, ${coverAlt.webp} ${coverAlt.width}w`} sizes="(min-width: 1024px) 900px, 100vw" />}
+              <img
+                src={coverImage}
+                alt={title}
+                class="w-full aspect-video object-cover rounded-2xl"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
           </figure>
         )}
 
