@@ -11,18 +11,18 @@ const listos = BLOQUES.flatMap((b) => b.temas).filter((t) => t.listo).length;
 ---
 
 <BaseLayout
-  title="Guía práctica de consultoría IA · cluna.ar"
-  description={`Guía gratuita para hacer consultoría IA: del problema de negocio a la implementación. ${TOTAL_TEMAS} temas explicados con ejemplos interactivos y prompts listos para copiar.`}
+  title="Guía práctica de consultoría IA con Claude · cluna.ar"
+  description={`Guía gratuita para hacer consultoría IA con Claude: del problema de negocio a la implementación. ${TOTAL_TEMAS} temas explicados con ejemplos interactivos y prompts listos para copiar.`}
 >
   <Nav />
   <main class="pt-28 pb-16">
     <header class="guia-wrap gi-hero">
       <p class="section-label">Guía gratuita · {TOTAL_TEMAS} temas</p>
-      <h1 class="gi-titulo glow-text">Consultoría IA</h1>
+      <h1 class="gi-titulo glow-text">Consultoría IA con Claude</h1>
       <p class="gi-bajada">
         Todo el recorrido de un proyecto de IA: desde entender el problema del negocio hasta
         ponerlo a funcionar y medirlo. Cada tema tiene una explicación corta, un ejemplo que
-        podés tocar y un prompt para probar con un asistente de IA.
+        podés tocar y un prompt para probar en Claude.
       </p>
       <p class="gi-estado pill-brutal">{listos} de {TOTAL_TEMAS} temas publicados · se suman por bloques</p>
     </header>

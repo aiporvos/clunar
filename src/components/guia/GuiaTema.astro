@@ -1,6 +1,6 @@
 ---
 // Un tema de la guía de consultoría IA: idea en una frase, analogía, juguete animado (slot),
-// prompt para probar con un asistente de IA y la idea clave. El juguete se anima solo cuando el lector
+// prompt para probar en Claude y la idea clave. El juguete se anima solo cuando el lector
 // lo toca (BRAND.md §09: nada de loops perpetuos).
 interface Props {
   n: number;
@@ -33,7 +33,7 @@ const num = String(n).padStart(2, '0');
 
   <div class="tema-prompt">
     <div class="tema-prompt-head">
-      <span class="section-label">Probalo con un asistente de IA</span>
+      <span class="section-label">Probalo en Claude</span>
       <button type="button" class="btn-brutal tema-copiar" data-copiar>Copiar</button>
     </div>
     <pre class="tema-prompt-txt">{prompt}</pre>
